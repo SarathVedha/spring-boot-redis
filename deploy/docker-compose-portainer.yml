@@ -1,0 +1,12 @@
+services:
+  portainer-ce:
+    image: 'portainer/portainer-ce:lts'
+    container_name: portainer-ce
+    restart: always
+    ports:
+      - '443:9443'
+      - '8000:8000'
+    volumes:
+      - ./data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+      

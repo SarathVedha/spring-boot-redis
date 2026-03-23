@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_URL:ec2-18-61-155-29.ap-south-2.compute.amazonaws.com}:5432/db1
+    username: ${DB_USERNAME:admin}
+    password: ${DB_PASSWD:admin}
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  cache:
+    type: redis
+  data:
+    redis:
+      cluster:
+        nodes: ${REDIS_CLUSTER_NODES}
+        max-redirects: 5
+      connect-timeout: 5s
+      timeout: 10s
+      ssl:
+        enabled: false
+
+springdoc:
+  swagger-ui:
+    display-request-duration: true

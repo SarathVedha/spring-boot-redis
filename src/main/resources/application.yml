@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: spring-boot-redis
+  profiles:
+    active: ${APP_MODE:single}
+
+server:
+  port: ${APP_PORT:8080}
+  compression:
+    enabled: true
+    min-response-size: 500KB
+  tomcat:
+    threads:
+      max: 100
+      min-spare: 10
+      max-queue-capacity: 100

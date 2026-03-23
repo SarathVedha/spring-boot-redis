@@ -1,0 +1,59 @@
+networks:
+  shared-network:
+    external: true
+
+services:
+  db-postgres:
+    image: postgres:latest
+    container_name: db-postgres
+    restart: always
+    shm_size: 128mb
+    environment:
+      POSTGRES_DB: "db1"
+      POSTGRES_USER: "admin"
+      POSTGRES_PASSWORD: "admin"
+    ports:
+      - "5432:5432"
+    networks:
+      - shared-network
+
+  db-ui:
+    image: adminer:latest
+    container_name: db-ui
+    restart: always
+    ports:
+      - "8080:8080"
+    networks:
+      - shared-network
+    depends_on:
+      - db-postgres
+
+  redis-stack:
+    image: redis/redis-stack:latest
+    container_name: redis-stack
+    restart: always
+    environment:
+      # Pass the Redis configuration arguments via an environment variable
+      REDIS_ARGS: "--requirepass admin --user admin on >admin ~* allcommands"
+    ports:
+      - "8001:8001"
+      - "6379:6379"
+    networks:
+      - shared-network
+    volumes:
+      - ./data:/data
+
+  spring-boot-app:
+    build: .
+    container_name: spring-boot-app
+    ports:
+      - "8082:8080"
+    environment:
+      APP_MODE: single
+      DB_URL: db-postgres
+      REDIS_URL: redis-stack
+    networks:
+      - shared-network
+    depends_on:
+      - db-postgres
+      - redis-stack

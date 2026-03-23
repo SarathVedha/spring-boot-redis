@@ -1,0 +1,23 @@
+networks:
+  shared-network:
+    external: true
+
+services:
+  file-browser:
+    image: filebrowser/filebrowser:v2-s6
+    container_name: file-browser
+    restart: unless-stopped
+    volumes:
+      - /home/ec2-user/docker:/srv
+      - ./data/database:/database
+      - ./data/config:/config
+    # 0 means root
+    environment:
+      #PUID: $(id -u)
+      #PGID: $(id -g)
+      PUID: 0
+      PGID: 0
+    networks:
+      - shared-network
+    ports:
+      - "5040:80"

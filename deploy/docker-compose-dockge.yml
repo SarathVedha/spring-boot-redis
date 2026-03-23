@@ -1,0 +1,16 @@
+name: dockge
+services:
+  dockge:
+    image: louislam/dockge:1
+    container_name: dockge
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/ec2-user/docker/stacks:/opt/stacks
+      - ./data:/app/data
+    environment:
+      # Tell Dockge where to find the stacks
+      DOCKGE_STACKS_DIR: /home/ec2-user/docker/stacks
+      DOCKGE_ENABLE_CONSOLE: true

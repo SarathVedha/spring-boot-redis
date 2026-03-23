@@ -1,0 +1,18 @@
+networks:
+  shared-network:
+    external: true
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672" # Standard AMQP port
+      - "8060:15672" # Management UI port
+    networks:
+      - shared-network
+    volumes:
+      - ./data/rabbitmq:/var/lib/rabbitmq # Persist RabbitMQ data
+    environment:
+      RABBITMQ_DEFAULT_USER: admin # Default username for management UI
+      RABBITMQ_DEFAULT_PASS: admin # Default password for management UI

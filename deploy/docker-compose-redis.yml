@@ -1,0 +1,23 @@
+networks:
+  redis-network:
+    name: redis-network
+    driver: bridge
+  shared-network:
+    external: true
+
+services:
+  redis-stack:
+    image: redis/redis-stack:latest
+    container_name: redis-stack
+    restart: always
+    environment:
+      # Pass the Redis configuration arguments via an environment variable
+      REDIS_ARGS: "--requirepass admin --user admin on >admin ~* allcommands"
+    ports:
+      - '8001:8001'
+      - '6379:6379'
+    networks:
+      - shared-network
+    volumes:
+      - ./data:/data
+      
