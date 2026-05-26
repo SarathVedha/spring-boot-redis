@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_URL:localhost}:5432/db1
+    username: ${DB_USERNAME:admin}
+    password: ${DB_PASSWD:admin}
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  cache:
+    type: redis # you can use ValKey also its uses same redis OpenSource project.
+  data:
+    redis:
+      host: ${REDIS_URL:localhost}
+      port: 6379
+      username: ${REDIS_USERNAME:admin}
+      password: ${REDIS_PASSWD:admin}
+      connect-timeout: 5s
+      timeout: 10s
+      ssl:
+        enabled: false
+
+springdoc:
+  swagger-ui:
+    display-request-duration: true

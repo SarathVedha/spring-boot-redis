@@ -27,7 +27,7 @@ public class CacheConfig {
     @Bean
     public CacheManager defaultCacheManager() {
 
-        return new ConcurrentMapCacheManager();
+        return new ConcurrentMapCacheManager(); // simple in-memory
     }
 
     @Bean

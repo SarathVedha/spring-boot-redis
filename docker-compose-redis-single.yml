@@ -1,6 +1,6 @@
 networks:
   shared-network:
-    external: true
+#    external: true
 
 services:
   db-postgres:
@@ -29,15 +29,15 @@ services:
       - db-postgres
 
   redis-stack:
-    image: redis/redis-stack:latest
+    image: redis/redis-stack:latest # redis stack both redis and insight
     container_name: redis-stack
     restart: always
     environment:
       # Pass the Redis configuration arguments via an environment variable
       REDIS_ARGS: "--requirepass admin --user admin on >admin ~* allcommands"
     ports:
-      - "8001:8001"
-      - "6379:6379"
+      - "8001:8001" # insight app
+      - "6379:6379" # redis
     networks:
       - shared-network
     volumes:
@@ -49,7 +49,7 @@ services:
     ports:
       - "8082:8080"
     environment:
-      APP_MODE: single
+      APP_MODE: redis-single
       DB_URL: db-postgres
       REDIS_URL: redis-stack
     networks:

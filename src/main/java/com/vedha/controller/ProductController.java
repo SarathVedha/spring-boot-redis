@@ -12,7 +12,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/product")
 @RequiredArgsConstructor
-@Tag(name = "ProductController", description = "Product Api's")
+@Tag(name = "ProductController", description = "Product API's")
 public class ProductController {
 
     private final ProductService productService;

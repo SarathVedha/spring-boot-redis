@@ -24,8 +24,8 @@ public class CacheErrorConfig implements CachingConfigurer {
             @Override
             public void handleCacheGetError(RuntimeException exception, Cache cache, Object key) {
 
-                log.warn("Cache 'get' operation failed for key '{}' in cache '{}'. Falling back to database. Error: {}",
-                        key, cache.getName(), exception.getMessage());
+                log.error("Cache 'get' operation failed for key '{}' in cache '{}'. Falling back to database. Error:",
+                        key, cache.getName(), exception);
                 // By not re-throwing the exception here, Spring will proceed to execute the
                 // method annotated with @Cacheable, thus fetching data from the DB.
             }
@@ -36,8 +36,8 @@ public class CacheErrorConfig implements CachingConfigurer {
             @Override
             public void handleCachePutError(RuntimeException exception, Cache cache, Object key, Object value) {
 
-                log.error("Cache 'put' operation failed for key '{}' in cache '{}'. Data written to DB but not cached. Error: {}",
-                        key, cache.getName(), exception.getMessage());
+                log.error("Cache 'put' operation failed for key '{}' in cache '{}'. Data written to DB but not cached. Error: ",
+                        key, cache.getName(), exception);
             }
 
             /**
@@ -46,8 +46,8 @@ public class CacheErrorConfig implements CachingConfigurer {
             @Override
             public void handleCacheEvictError(RuntimeException exception, Cache cache, Object key) {
 
-                log.error("Cache 'evict' operation failed for key '{}' in cache '{}'. Error: {}",
-                        key, cache.getName(), exception.getMessage());
+                log.error("Cache 'evict' operation failed for key '{}' in cache '{}'. Error: ",
+                        key, cache.getName(), exception);
             }
 
             /**
@@ -56,8 +56,8 @@ public class CacheErrorConfig implements CachingConfigurer {
             @Override
             public void handleCacheClearError(RuntimeException exception, Cache cache) {
 
-                log.error("Cache 'clear' operation failed for cache '{}'. Error: {}",
-                        cache.getName(), exception.getMessage());
+                log.error("Cache 'clear' operation failed for cache '{}'. Error: ",
+                        cache.getName(), exception);
             }
         };
     }

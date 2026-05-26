@@ -1,0 +1,75 @@
+networks:
+  shared-network:
+#    external: true
+
+services:
+  db-postgres:
+    image: postgres:latest
+    container_name: db-postgres
+    restart: always
+    shm_size: 128mb
+    environment:
+      POSTGRES_DB: "db1"
+      POSTGRES_USER: "admin"
+      POSTGRES_PASSWORD: "admin"
+    ports:
+      - "5432:5432"
+    networks:
+      - shared-network
+
+  db-ui:
+    image: adminer:latest
+    container_name: db-ui
+    restart: always
+    ports:
+      - "8080:8080"
+    networks:
+      - shared-network
+    depends_on:
+      - db-postgres
+
+  val-key:
+    container_name: val-key
+    image: valkey/valkey:latest
+    ports:
+      - "6379:6379"
+    entrypoint: [ "valkey-server" ]
+    command: [
+      "--user", "default", "off",
+      "--user", "admin", "on", ">admin", "~*", "+@all"
+    ]
+    #    command: [ "valkey-server", "/usr/local/etc/valkey/valkey.conf" ]
+    #    volumes:
+    #      - ./data:/data
+    #      - ./valkey/conf:/usr/local/etc/valkey
+    networks:
+      - shared-network
+
+  redis-insight:
+    container_name: redis-insight
+    image: redis/redisinsight:latest
+    environment:
+      RI_REDIS_HOST: val-key # valkey hostname or url
+      RI_REDIS_USER: admin # valkey username
+      RI_REDIS_PASSWORD: admin # valkey password
+    ports:
+      - "8001:5540"
+    networks:
+      - shared-network
+    depends_on:
+      - val-key
+
+  spring-boot-app:
+    build: .
+    container_name: spring-boot-app
+    ports:
+      - "8082:8080"
+    environment:
+      APP_MODE: valkey-single
+      DB_URL: db-postgres
+      REDIS_URL: val-key
+    networks:
+      - shared-network
+    depends_on:
+      - db-postgres
+      - val-key

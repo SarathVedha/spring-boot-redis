@@ -1,6 +1,6 @@
 networks:
   shared-network:
-    external: true
+#    external: true
 
 #  docker exec - it redis-node-1 redis-cli --cluster create \
 #  redis-node-1:6379 \
@@ -78,7 +78,7 @@ services:
     ports:
       - "8082:8080"
     environment:
-      APP_MODE: cluster
+      APP_MODE: redis-cluster
       DB_URL: db-postgres
       SPRING_DATA_REDIS_CLUSTER_NODES: redis-node-1:6379,redis-node-2:6379,redis-node-3:6379
     networks:

@@ -12,7 +12,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v3/product")
 @RequiredArgsConstructor
-@Tag(name = "ProductRedisHashController", description = "Product Redis Api's")
+@Tag(name = "ProductRedisHashController", description = "Product Redis API's")
 public class ProductRedisHashController {
 
     private final ProductRedisHashService productRedisHashService;

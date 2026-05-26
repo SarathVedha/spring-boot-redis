@@ -12,17 +12,7 @@ spring:
       ddl-auto: update
     open-in-view: false
   cache:
-    type: redis
-  data:
-    redis:
-      host: ${REDIS_URL:ec2-18-61-25-49.ap-south-2.compute.amazonaws.com}
-      port: 6379
-      username: ${REDIS_USERNAME:admin}
-      password: ${REDIS_PASSWD:admin}
-      connect-timeout: 5s
-      timeout: 10s
-      ssl:
-        enabled: false
+    type: simple # in-memory uses ConcurrentMapCacheManager
 
 springdoc:
   swagger-ui:

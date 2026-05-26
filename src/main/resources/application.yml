@@ -2,7 +2,7 @@ spring:
   application:
     name: spring-boot-redis
   profiles:
-    active: ${APP_MODE:single}
+    active: ${APP_MODE:valkey-single}
 
 server:
   port: ${APP_PORT:8080}

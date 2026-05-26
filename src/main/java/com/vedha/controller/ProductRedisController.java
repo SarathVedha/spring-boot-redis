@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v2/product")
 @RequiredArgsConstructor
-@Tag(name = "ProductRedisController", description = "Product Redis Api's")
+@Tag(name = "ProductRedisController", description = "Product Redis API's")
 public class ProductRedisController {
 
     private final ProductRedisService productRedisService;
