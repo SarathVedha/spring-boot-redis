@@ -3,6 +3,7 @@ spring:
     url: jdbc:postgresql://${DB_URL:localhost}:5432/db1
     username: ${DB_USERNAME:admin}
     password: ${DB_PASSWD:admin}
+    driver-class-name: org.postgresql.Driver
   jpa:
     show-sql: true
     properties:
@@ -12,7 +13,7 @@ spring:
       ddl-auto: update
     open-in-view: false
   cache:
-    type: redis # you can use ValKey also its uses same redis OpenSource project.
+    type: redis # you can use ValKey also its uses same Redis OpenSource project.
   data:
     redis:
       host: ${REDIS_URL:localhost}

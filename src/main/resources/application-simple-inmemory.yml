@@ -3,6 +3,7 @@ spring:
     url: jdbc:postgresql://${DB_URL:ec2-18-61-25-49.ap-south-2.compute.amazonaws.com}:5432/db1
     username: ${DB_USERNAME:admin}
     password: ${DB_PASSWD:admin}
+    driver-class-name: org.postgresql.Driver
   jpa:
     show-sql: true
     properties:
